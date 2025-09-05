@@ -1,0 +1,26 @@
+modules = ["rust-stable"]
+[agent]
+expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Environmental Awareness System"
+
+[[workflows.workflow]]
+name = "Environmental Awareness System"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cargo run --release"
+
+[workflows.workflow.metadata]
+outputType = "console"
